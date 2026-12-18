@@ -2,6 +2,9 @@ import { App } from '@slack/bolt';
 import { config } from 'dotenv';
 import { channel } from 'node:diagnostics_channel';
 
+const repo_url = 'https://github.com/Houloude9IOfficial/slack-welcomelol-bot'
+const mygithub = 'https://github.com/Houloude9IOfficial'
+
 interface quote {
     quote: string,
     author: string;
@@ -48,14 +51,14 @@ app.command('/dailyquote', async ({command, ack, respond, client}) => {
     });
 });
 
-app.message('secret-me', async ({message, client, say}) => {
+app.message('code', async ({message, client, say}) => {
     client.reactions.add({
         timestamp: message.ts,
         name: "eyes",
         channel: message.channel
     })
-
-    say({
+    
+    await say({
         text: "How did you find this keyword???? LOL, anyway this bot is for advent day 4 :)",})
     say({
 	    blocks: [
@@ -67,20 +70,18 @@ app.message('secret-me', async ({message, client, say}) => {
 					"text": {
 						"type": "plain_text",
 						"text": "My GitHub",
-						"emoji": true
+						"emoji": false
 					},
-					"value": "click_me_123",
-					"url": "https://github.com/Houloude9IOfficial"
+					"action_id": "mygithub",
 				},
 				{
 					"type": "button",
 					"text": {
 						"type": "plain_text",
 						"text": "Source Code",
-						"emoji": true
+						"emoji": false
 					},
-					"value": "clickme",
-					"url": "https://github.com/Houloude9IOfficial/slack-welcomelol-bot"
+					"action_id": "sourcecode"
 				}
 			]
 		}
@@ -88,10 +89,16 @@ app.message('secret-me', async ({message, client, say}) => {
     })
 });
 
-app.action('donotclick-btn', async ({ ack }) => {
+app.action('sourcecode', async ({ ack, respond }) => {
   await ack();
-  
+  respond(`The bot's source code is here: ${repo_url}.`)
 });
+
+app.action('mygithub', async ({ ack, respond }) => {
+  await ack();
+  respond(`Mt GitHub profile is here: ${mygithub}.`)
+});
+
 
 await app.start(process.env.PORT || 3000)
 
