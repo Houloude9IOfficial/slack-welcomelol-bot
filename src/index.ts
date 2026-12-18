@@ -96,7 +96,7 @@ app.action('sourcecode', async ({ ack, respond }) => {
 
 app.action('mygithub', async ({ ack, respond }) => {
   await ack();
-  respond(`Mt GitHub profile is here: ${mygithub}.`)
+  respond(`My GitHub profile is here: ${mygithub}.`)
 });
 
 
