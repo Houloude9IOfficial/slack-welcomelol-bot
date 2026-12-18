@@ -10,7 +10,9 @@ const app = new App ({
 
 (async () => {
 app.event('member_joined_channel', async ({event, say}) => {
-
+    if (event.channel === process.env.CHANNEL_ID) {
+        await say(`Ladies & Gentlemen, <@${event.user}> has ented this channel lol. Shall i ban him?`)
+    }
 })
 await app.start(process.env.PORT || 3000)
 
